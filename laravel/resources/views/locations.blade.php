@@ -273,12 +273,13 @@
         </div>
 
         {{-- Modal Manage Location Types (ORM CRUD without Seeder) --}}
-        <div id="modal-manage-types" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
-            <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 my-8 max-h-[90vh] overflow-y-auto">
-                <div class="flex items-center justify-between mb-6">
-                    <h2 class="font-heading text-2xl text-cocoa">Manage Location Types</h2>
-                    <button type="button" data-close-modal class="text-cocoa/70 hover:text-cocoa text-xl font-bold px-2">&times;</button>
-                </div>
+        <div id="modal-manage-types" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+            <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-lg w-full overflow-hidden">
+                <div class="modal-scroll max-h-[88vh] overflow-y-auto p-6 sm:p-7">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="font-heading text-2xl text-cocoa">Manage Location Types</h2>
+                        <button type="button" data-close-modal class="text-cocoa/70 hover:text-cocoa text-xl font-bold px-2">&times;</button>
+                    </div>
 
                 @error('location_type_delete')
                     <p class="text-red text-xs font-bold mb-4">{{ $message }}</p>
@@ -315,8 +316,9 @@
                     @endforelse
                 </div>
 
-                <div class="flex justify-end pt-6">
-                    <button type="button" data-close-modal class="btn-pill-secondary px-5 py-2.5 text-sm border border-caramel/30">Close</button>
+                    <div class="flex justify-end pt-6">
+                        <button type="button" data-close-modal class="btn-pill-secondary px-5 py-2.5 text-sm border border-caramel/30">Close</button>
+                    </div>
                 </div>
             </div>
         </div>

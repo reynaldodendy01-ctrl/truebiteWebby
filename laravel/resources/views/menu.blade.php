@@ -146,14 +146,15 @@
 
     @if($isAdmin)
         {{-- Modal Create Product --}}
-        <div id="modal-create-product" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
-            <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-xl w-full p-6 sm:p-8 my-8 max-h-[90vh] overflow-y-auto">
-                <div class="flex items-center justify-between mb-6">
-                    <h2 class="font-heading text-2xl text-cocoa">Add Product</h2>
-                    <button type="button" data-close-modal class="text-cocoa/70 hover:text-cocoa text-xl font-bold px-2">&times;</button>
-                </div>
+        <div id="modal-create-product" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+            <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-xl w-full overflow-hidden">
+                <div class="modal-scroll max-h-[88vh] overflow-y-auto p-6 sm:p-7">
+                    <div class="flex items-center justify-between mb-5">
+                        <h2 class="font-heading text-2xl text-cocoa">Add Product</h2>
+                        <button type="button" data-close-modal class="text-cocoa/70 hover:text-cocoa text-xl font-bold px-2">&times;</button>
+                    </div>
 
-                <form action="/products" method="POST" enctype="multipart/form-data" class="space-y-4">
+                    <form action="/products" method="POST" enctype="multipart/form-data" class="space-y-3.5">
                     @csrf
                     <input type="hidden" name="_modal" value="create-product">
 
@@ -208,29 +209,31 @@
                         </div>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-cocoa mb-1">Description *</label>
-                        <textarea name="description" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-caramel/30 text-sm text-cocoa">{{ old('_modal') === 'create-product' ? old('description') : '' }}</textarea>
-                        @if(old('_modal') === 'create-product') @error('description') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
-                    </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-cocoa mb-1">Description *</label>
+                            <textarea name="description" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-caramel/30 text-sm text-cocoa">{{ old('_modal') === 'create-product' ? old('description') : '' }}</textarea>
+                            @if(old('_modal') === 'create-product') @error('description') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
+                        </div>
 
-                    <div class="flex justify-end gap-3 pt-2">
-                        <button type="button" data-close-modal class="btn-pill-secondary px-5 py-2.5 text-sm border border-caramel/30">Cancel</button>
-                        <button type="submit" class="btn-pill-primary px-6 py-2.5 text-sm">Save Product</button>
-                    </div>
-                </form>
+                        <div class="flex justify-end gap-3 pt-2">
+                            <button type="button" data-close-modal class="btn-pill-secondary px-5 py-2.5 text-sm border border-caramel/30">Cancel</button>
+                            <button type="submit" class="btn-pill-primary px-6 py-2.5 text-sm">Save Product</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
 
         {{-- Modal Edit Product --}}
-        <div id="modal-edit-product" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
-            <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-xl w-full p-6 sm:p-8 my-8 max-h-[90vh] overflow-y-auto">
-                <div class="flex items-center justify-between mb-6">
-                    <h2 class="font-heading text-2xl text-cocoa">Edit Product</h2>
-                    <button type="button" data-close-modal class="text-cocoa/70 hover:text-cocoa text-xl font-bold px-2">&times;</button>
-                </div>
+        <div id="modal-edit-product" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+            <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-xl w-full overflow-hidden">
+                <div class="modal-scroll max-h-[88vh] overflow-y-auto p-6 sm:p-7">
+                    <div class="flex items-center justify-between mb-5">
+                        <h2 class="font-heading text-2xl text-cocoa">Edit Product</h2>
+                        <button type="button" data-close-modal class="text-cocoa/70 hover:text-cocoa text-xl font-bold px-2">&times;</button>
+                    </div>
 
-                <form action="" method="POST" enctype="multipart/form-data" class="space-y-4">
+                    <form action="" method="POST" enctype="multipart/form-data" class="space-y-3.5">
                     @csrf
                     @method('PUT')
                     <input type="hidden" name="_modal" value="edit-product">
@@ -293,17 +296,18 @@
                         </div>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-cocoa mb-1">Description *</label>
-                        <textarea name="description" rows="3" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-caramel/30 text-sm text-cocoa">{{ old('_modal') === 'edit-product' ? old('description') : '' }}</textarea>
-                        @if(old('_modal') === 'edit-product') @error('description') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
-                    </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-cocoa mb-1">Description *</label>
+                            <textarea name="description" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-caramel/30 text-sm text-cocoa">{{ old('_modal') === 'edit-product' ? old('description') : '' }}</textarea>
+                            @if(old('_modal') === 'edit-product') @error('description') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
+                        </div>
 
-                    <div class="flex justify-end gap-3 pt-2">
-                        <button type="button" data-close-modal class="btn-pill-secondary px-5 py-2.5 text-sm border border-caramel/30">Cancel</button>
-                        <button type="submit" class="btn-pill-primary px-6 py-2.5 text-sm">Update Product</button>
-                    </div>
-                </form>
+                        <div class="flex justify-end gap-3 pt-2">
+                            <button type="button" data-close-modal class="btn-pill-secondary px-5 py-2.5 text-sm border border-caramel/30">Cancel</button>
+                            <button type="submit" class="btn-pill-primary px-6 py-2.5 text-sm">Update Product</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
 
