@@ -54,3 +54,32 @@ h1, h2, h3, h4, .font-heading {
         border-radius: 2rem;
     }
 }
+
+input::placeholder,
+textarea::placeholder {
+    color: #57534E;
+    opacity: 1;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+    -webkit-text-fill-color: #4C1D10;
+    -webkit-box-shadow: 0 0 0 1000px #FBE8C8 inset;
+    box-shadow: 0 0 0 1000px #FBE8C8 inset;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: #4C1D10;
+}
+
+form[action="/location"] input:-webkit-autofill,
+form[action="/location"] input:-webkit-autofill:hover,
+form[action="/location"] input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #F8E2BE inset;
+    box-shadow: 0 0 0 1000px #F8E2BE inset;
+}

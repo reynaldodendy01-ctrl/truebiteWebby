@@ -301,7 +301,7 @@
                                 @csrf
                                 @method('PUT')
                                 <input type="hidden" name="_modal" value="manage-types">
-                                <input type="text" name="name" value="{{ $type->name }}" class="flex-1 px-3 py-1.5 rounded-xl bg-white/80 border border-caramel/25 text-sm text-cocoa">
+                                <input type="text" name="name" value="{{ $type->name }}" class="flex-1 px-3 py-1.5 rounded-xl bg-cream border border-caramel/25 text-sm text-cocoa">
                                 <button type="submit" class="btn-pill-secondary px-3.5 py-1.5 text-xs border border-caramel/30">Save</button>
                             </form>
                             <form action="/location-types/{{ $type->id }}" method="POST">
