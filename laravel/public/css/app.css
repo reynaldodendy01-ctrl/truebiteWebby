@@ -55,7 +55,6 @@ h1, h2, h3, h4, .font-heading {
     }
 }
 
-/* Form inputs, placeholders, focus, file upload button, and autofill */
 input::placeholder,
 textarea::placeholder {
     color: #6B442A !important;
@@ -132,7 +131,6 @@ form[action="/location"] input:-webkit-autofill:focus {
     box-shadow: 0 0 0 1000px #F8E2BE inset !important;
 }
 
-/* Hide page scrollbar visually while keeping normal scrolling */
 html,
 body {
     -ms-overflow-style: none;
@@ -146,7 +144,6 @@ body::-webkit-scrollbar {
     height: 0;
 }
 
-/* Custom TrueBite scrollbar only for scrollable modal forms */
 .modal-scroll::-webkit-scrollbar {
     display: block;
     width: 8px;

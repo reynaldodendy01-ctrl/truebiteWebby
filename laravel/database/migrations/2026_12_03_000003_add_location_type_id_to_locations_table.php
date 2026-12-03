@@ -14,7 +14,6 @@ return new class extends Migration
             $table->foreignIdFor(LocationType::class)->nullable()->after('name');
         });
 
-        // Migrate existing string types into location_types rows if locations already has data.
         $existingTypes = DB::table('locations')
             ->select('type')
             ->whereNotNull('type')

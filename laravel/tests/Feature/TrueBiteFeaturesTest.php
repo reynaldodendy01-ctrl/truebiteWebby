@@ -96,7 +96,6 @@ class TrueBiteFeaturesTest extends TestCase
         $response->assertSee('search=Padel&amp;page=2', false);
         $response->assertSee('bg-gorilla text-white', false);
 
-        // Eager loading: count + paginated locations + locationTypes (for modal) + single whereIn location_types = 4 queries total, not N+1.
         $this->assertLessThanOrEqual(5, count($queries));
 
         $page2 = $this->get('/location?search=Padel&page=2');
@@ -108,21 +107,17 @@ class TrueBiteFeaturesTest extends TestCase
         $admin = $this->createAdmin();
         $user = $this->createRegularUser();
 
-        // Guest redirected to login
         $this->post('/faqs', ['question' => 'Q', 'answer' => 'A'])->assertRedirect('/login');
 
-        // Login with wrong credentials fails
         $this->post('/login', [
             'email' => $admin->email,
             'password' => 'wrong',
         ])->assertSessionHasErrors('email');
 
-        // Regular user gets 403 on admin CRUD
         $this->actingAs($user)
             ->post('/faqs', ['question' => 'Q', 'answer' => 'A'])
             ->assertStatus(403);
 
-        // Admin can login and logout
         $this->post('/login', [
             'email' => $admin->email,
             'password' => 'secret123',
@@ -138,7 +133,6 @@ class TrueBiteFeaturesTest extends TestCase
         Storage::fake('public');
         $admin = $this->createAdmin();
 
-        // Invalid numeric inputs should not save
         $this->actingAs($admin)->post('/products', [
             'name' => 'Matcha Bite',
             'price' => 'bukan-angka',
@@ -149,7 +143,6 @@ class TrueBiteFeaturesTest extends TestCase
 
         $this->assertDatabaseCount('products', 0);
 
-        // Valid create with image upload (slug auto-generated from name)
         $sampleImageBytes = file_get_contents(public_path('images/products/crispy-brownies-original.jpg'));
         $firstImage = UploadedFile::fake()->createWithContent('first.jpg', $sampleImageBytes);
         $this->actingAs($admin)->post('/products', [
@@ -164,7 +157,6 @@ class TrueBiteFeaturesTest extends TestCase
         $product = Product::firstOrFail();
         $this->assertSame('matcha-bite', $product->slug);
 
-        // Creating another product with the same name generates a unique slug (-2)
         $this->actingAs($admin)->post('/products', [
             'name' => 'Matcha Bite',
             'price' => 46000,
@@ -176,11 +168,11 @@ class TrueBiteFeaturesTest extends TestCase
         $duplicateProduct = Product::where('id', '!=', $product->id)->firstOrFail();
         $this->assertSame('matcha-bite-2', $duplicateProduct->slug);
         $duplicateProduct->delete();
+
         $this->assertNotNull($product->image_path);
         Storage::disk('public')->assertExists($product->image_path);
         $oldPath = $product->image_path;
 
-        // Update with new image replaces old image
         $secondImage = UploadedFile::fake()->createWithContent('second.jpg', $sampleImageBytes);
         $this->actingAs($admin)->put('/products/' . $product->id, [
             'name' => 'Matcha Bite Updated',
@@ -199,7 +191,6 @@ class TrueBiteFeaturesTest extends TestCase
         Storage::disk('public')->assertExists($product->image_path);
         $newPath = $product->image_path;
 
-        // Delete removes DB record and image
         $this->actingAs($admin)->delete('/products/' . $product->id)->assertRedirect('/menu');
         $this->assertDatabaseCount('products', 0);
         Storage::disk('public')->assertMissing($newPath);
@@ -209,19 +200,16 @@ class TrueBiteFeaturesTest extends TestCase
     {
         $admin = $this->createAdmin();
 
-        // Create LocationType
         $this->actingAs($admin)->post('/location-types', [
             'name' => 'Gym',
         ])->assertRedirect('/location');
         $type = LocationType::firstOrFail();
 
-        // Update LocationType
         $this->actingAs($admin)->put('/location-types/' . $type->id, [
             'name' => 'Fitness Club',
         ])->assertRedirect('/location');
         $this->assertSame('Fitness Club', $type->fresh()->name);
 
-        // Create Location
         $this->actingAs($admin)->post('/locations', [
             'name' => 'Atlas Gym',
             'location_type_id' => $type->id,
@@ -230,12 +218,10 @@ class TrueBiteFeaturesTest extends TestCase
         ])->assertRedirect('/location');
         $location = Location::firstOrFail();
 
-        // Cannot delete LocationType while in use
         $this->actingAs($admin)->delete('/location-types/' . $type->id)
             ->assertSessionHasErrors('location_type_delete');
         $this->assertDatabaseCount('location_types', 1);
 
-        // Update Location
         $this->actingAs($admin)->put('/locations/' . $location->id, [
             'name' => 'Atlas Gym West',
             'location_type_id' => $type->id,
@@ -243,14 +229,12 @@ class TrueBiteFeaturesTest extends TestCase
         ])->assertRedirect('/location');
         $this->assertSame('Atlas Gym West', $location->fresh()->name);
 
-        // Delete Location, then delete LocationType
         $this->actingAs($admin)->delete('/locations/' . $location->id)->assertRedirect('/location');
         $this->assertDatabaseCount('locations', 0);
 
         $this->actingAs($admin)->delete('/location-types/' . $type->id)->assertRedirect('/location');
         $this->assertDatabaseCount('location_types', 0);
 
-        // FAQ CRUD
         $this->actingAs($admin)->post('/faqs', [
             'question' => 'Is it gluten free?',
             'answer' => 'Yes.',

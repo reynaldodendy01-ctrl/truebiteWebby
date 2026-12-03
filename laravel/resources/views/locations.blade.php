@@ -152,7 +152,6 @@
     </section>
 
     @if($isAdmin)
-        {{-- Modal Create Location --}}
         <div id="modal-create-location" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
             <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 my-8">
                 <div class="flex items-center justify-between mb-6">
@@ -203,7 +202,6 @@
             </div>
         </div>
 
-        {{-- Modal Edit Location --}}
         <div id="modal-edit-location" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
             <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 my-8">
                 <div class="flex items-center justify-between mb-6">
@@ -256,7 +254,6 @@
             </div>
         </div>
 
-        {{-- Modal Delete Location --}}
         <div id="modal-delete-location" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
             <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-md w-full p-6 sm:p-8">
                 <h2 class="font-heading text-2xl text-cocoa mb-2">Delete Location</h2>
@@ -272,7 +269,6 @@
             </div>
         </div>
 
-        {{-- Modal Manage Location Types (ORM CRUD without Seeder) --}}
         <div id="modal-manage-types" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
             <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-lg w-full overflow-hidden">
                 <div class="modal-scroll max-h-[88vh] overflow-y-auto p-6 sm:p-7">
