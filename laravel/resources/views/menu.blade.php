@@ -198,7 +198,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold uppercase text-cocoa mb-1">Product Image</label>
-                            <input type="file" name="image" accept="image/*" class="w-full px-3 py-2 rounded-xl bg-cream border border-caramel/30 text-xs text-cocoa">
+                            <input type="file" name="image" accept="image/*" class="w-full px-2.5 py-1.5 rounded-xl bg-cream border border-caramel/30 text-xs text-cocoa">
                             @if(old('_modal') === 'create-product') @error('image') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
                         </div>
                         <div>
@@ -283,7 +283,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-bold uppercase text-cocoa mb-1">New Image (optional)</label>
-                            <input type="file" name="image" accept="image/*" class="w-full px-3 py-2 rounded-xl bg-cream border border-caramel/30 text-xs text-cocoa">
+                            <input type="file" name="image" accept="image/*" class="w-full px-2.5 py-1.5 rounded-xl bg-cream border border-caramel/30 text-xs text-cocoa">
                             @if(old('_modal') === 'edit-product') @error('image') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
                         </div>
                         <div>

@@ -55,32 +55,65 @@ h1, h2, h3, h4, .font-heading {
     }
 }
 
+/* Form inputs, placeholders, focus, file upload button, and autofill */
 input::placeholder,
 textarea::placeholder {
-    color: #57534E;
+    color: rgba(76, 29, 16, 0.55);
     opacity: 1;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #DE5A17;
+}
+
+input[type="file"]::file-selector-button,
+input[type="file"]::-webkit-file-upload-button {
+    background-color: #4C1D10;
+    color: #FBE8C8;
+    border: none;
+    border-radius: 9999px;
+    padding: 0.4rem 0.9rem;
+    margin-right: 0.75rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+input[type="file"]::file-selector-button:hover,
+input[type="file"]::-webkit-file-upload-button:hover {
+    background-color: #DE5A17;
+    color: #FFFFFF;
 }
 
 input:autofill,
 input:autofill:hover,
 input:autofill:focus,
 input:autofill:active,
+textarea:autofill,
+textarea:autofill:hover,
+textarea:autofill:focus,
+textarea:autofill:active,
+select:autofill,
+select:autofill:hover,
+select:autofill:focus,
+select:autofill:active,
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active,
-textarea:autofill,
-textarea:autofill:hover,
-textarea:autofill:focus,
 textarea:-webkit-autofill,
 textarea:-webkit-autofill:hover,
 textarea:-webkit-autofill:focus,
-select:autofill,
-select:autofill:hover,
-select:autofill:focus,
+textarea:-webkit-autofill:active,
 select:-webkit-autofill,
 select:-webkit-autofill:hover,
-select:-webkit-autofill:focus {
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
     -webkit-text-fill-color: #4C1D10 !important;
     -webkit-box-shadow: 0 0 0 1000px #FBE8C8 inset !important;
     box-shadow: 0 0 0 1000px #FBE8C8 inset !important;
@@ -97,4 +130,34 @@ form[action="/location"] input:-webkit-autofill:hover,
 form[action="/location"] input:-webkit-autofill:focus {
     -webkit-box-shadow: 0 0 0 1000px #F8E2BE inset !important;
     box-shadow: 0 0 0 1000px #F8E2BE inset !important;
+}
+
+/* Custom TrueBite scrollbar (page & modal) */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(122, 59, 31, 0.55) transparent;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(122, 59, 31, 0.5);
+    border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: #DE5A17;
+}
+
+::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
 }
