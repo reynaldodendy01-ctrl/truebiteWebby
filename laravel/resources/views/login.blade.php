@@ -25,7 +25,7 @@
                         value="{{ old('email') }}"
                         required
                         class="w-full px-4 py-3 rounded-2xl bg-cream border-2 border-caramel/30 text-cocoa text-sm focus:outline-none focus:border-gorilla"
-                        placeholder="admin@truebite.com"
+                        placeholder="nama@email.com"
                     >
                     @error('email')
                         <p class="text-red text-xs font-bold mt-1.5">{{ $message }}</p>

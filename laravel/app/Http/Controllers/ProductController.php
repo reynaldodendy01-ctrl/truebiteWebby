@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class ProductController extends Controller
 {
@@ -23,6 +24,7 @@ class ProductController extends Controller
     public function store(Request $request)
     {
         $data = $this->validateProduct($request);
+        $data['slug'] = $this->generateUniqueSlug($data['name']);
 
         if ($request->hasFile('image')) {
             $data['image_path'] = $request->file('image')->store('products', 'public');
@@ -65,13 +67,8 @@ class ProductController extends Controller
 
     private function validateProduct(Request $request, ?Product $product = null): array
     {
-        $uniqueSlug = $product
-            ? 'required|string|max:255|unique:products,slug,' . $product->id
-            : 'required|string|max:255|unique:products,slug';
-
-        return $request->validate([
+        $rules = [
             'name' => 'required|string|max:255',
-            'slug' => $uniqueSlug,
             'price' => 'required|numeric|min:0',
             'protein_grams' => 'required|integer|min:0',
             'calories' => 'required|integer|min:0',
@@ -80,6 +77,26 @@ class ProductController extends Controller
             'image' => 'nullable|image|max:2048',
             'shopee_url' => 'nullable|url|max:500',
             'description' => 'required|string',
-        ]);
+        ];
+
+        if ($product) {
+            $rules['slug'] = 'required|string|max:255|unique:products,slug,' . $product->id;
+        }
+
+        return $request->validate($rules);
+    }
+
+    private function generateUniqueSlug(string $name): string
+    {
+        $baseSlug = Str::slug($name) ?: 'product';
+        $slug = $baseSlug;
+        $counter = 2;
+
+        while (Product::where('slug', $slug)->exists()) {
+            $slug = $baseSlug . '-' . $counter;
+            $counter++;
+        }
+
+        return $slug;
     }
 }

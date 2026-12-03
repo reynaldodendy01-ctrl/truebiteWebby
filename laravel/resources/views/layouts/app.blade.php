@@ -22,13 +22,24 @@
 
     <header class="sticky top-0 z-50 bg-cocoa text-cream border-b border-caramel/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20">
+            <div class="relative flex items-center justify-between h-20">
                 
-                <a href="/" class="flex items-center group" style="overflow:visible;">
-                    <img src="{{ asset('images/logo.png') }}" alt="TrueBite" class="w-auto object-contain transition group-hover:scale-105" style="height:7rem;" draggable="false">
-                </a>
+                <div class="flex items-center gap-3">
+                    <a href="/" class="flex items-center group" style="overflow:visible;">
+                        <img src="{{ asset('images/logo.png') }}" alt="TrueBite" class="w-auto object-contain transition group-hover:scale-105" style="height:7rem;" draggable="false">
+                    </a>
 
-                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 font-medium text-sm">
+                    @auth
+                        <span class="hidden sm:inline-flex items-center px-3 py-1.5 rounded-full bg-caramel/35 border border-caramel/40 text-cream text-xs font-bold whitespace-nowrap">
+                            {{ auth()->user()->name }}
+                            @if(auth()->user()->role === 'admin')
+                                <span class="text-amber ml-1">(Admin)</span>
+                            @endif
+                        </span>
+                    @endauth
+                </div>
+
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 font-medium text-sm md:absolute md:left-1/2 md:-translate-x-1/2">
                     <a href="/" class="px-3.5 py-2 rounded-full transition {{ request()->is('/') ? 'text-amber font-bold bg-caramel/30' : 'text-cream/90 hover:text-amber hover:bg-caramel/20' }}">
                         Home
                     </a>
@@ -45,22 +56,12 @@
 
                 <div class="hidden sm:flex items-center gap-3">
                     @auth
-                        <span class="px-3 py-1.5 rounded-full bg-caramel/30 text-cream text-xs font-bold">
-                            {{ auth()->user()->name }}
-                            @if(auth()->user()->role === 'admin')
-                                <span class="text-amber ml-1">(Admin)</span>
-                            @endif
-                        </span>
                         <form action="/logout" method="POST">
                             @csrf
                             <button type="submit" class="px-4 py-2 rounded-full border border-caramel/50 text-cream/90 hover:text-amber hover:border-amber text-xs font-bold transition">
                                 Logout
                             </button>
                         </form>
-                    @else
-                        <a href="/login" class="px-4 py-2 rounded-full border border-caramel/50 text-cream/90 hover:text-amber hover:border-amber text-xs font-bold transition">
-                            Login
-                        </a>
                     @endauth
                     <a href="{{ config('services.truebite.whatsapp') ?: 'https://wa.me/628113777353' }}?text={{ urlencode('Halo TrueBite, saya mau tanya/pesan snack protein!') }}" target="_blank" rel="noopener noreferrer" class="btn-pill-primary px-5 py-2.5 text-sm inline-flex items-center gap-2">
                         <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
@@ -104,10 +105,6 @@
                             Logout
                         </button>
                     </form>
-                @else
-                    <a href="/login" class="block w-full text-center btn-pill-secondary py-3 text-sm">
-                        Login
-                    </a>
                 @endauth
                 <a href="{{ config('services.truebite.whatsapp') ?: 'https://wa.me/628113777353' }}?text={{ urlencode('Halo TrueBite, saya mau tanya/pesan snack protein!') }}" target="_blank" rel="noopener noreferrer" class="w-full text-center inline-flex items-center justify-center gap-2 btn-pill-primary py-3 text-sm">
                     <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">

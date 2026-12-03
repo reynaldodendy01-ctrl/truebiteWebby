@@ -122,7 +122,7 @@
         </div>
 
         <div class="mt-10">
-            {{ $locations->links() }}
+            {{ $locations->links('pagination.truebite') }}
         </div>
     </section>
 

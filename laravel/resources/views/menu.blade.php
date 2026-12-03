@@ -162,17 +162,11 @@
                     @csrf
                     <input type="hidden" name="_modal" value="create-product">
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-cocoa mb-1">Name *</label>
-                            <input type="text" name="name" value="{{ old('_modal') === 'create-product' ? old('name') : '' }}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-caramel/30 text-sm text-cocoa">
-                            @if(old('_modal') === 'create-product') @error('name') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-cocoa mb-1">Slug *</label>
-                            <input type="text" name="slug" value="{{ old('_modal') === 'create-product' ? old('slug') : '' }}" placeholder="truebite-crispy-brownies-matcha" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-caramel/30 text-sm text-cocoa">
-                            @if(old('_modal') === 'create-product') @error('slug') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
-                        </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-cocoa mb-1">Name *</label>
+                        <input type="text" name="name" value="{{ old('_modal') === 'create-product' ? old('name') : '' }}" placeholder="TrueBite Crispy Brownies - Matcha" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-caramel/30 text-sm text-cocoa">
+                        @if(old('_modal') === 'create-product') @error('name') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
+                        <p class="text-[11px] text-cocoa/65 mt-1">URL slug dibuat otomatis dari nama produk.</p>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">

@@ -59,7 +59,7 @@ class TrueBiteFeaturesTest extends TestCase
             'answer' => 'Protein snack.',
         ]);
 
-        $this->get('/')->assertStatus(200)->assertSee('Padel Court');
+        $this->get('/')->assertStatus(200)->assertSee('Padel Court')->assertDontSee('href="/login"', false);
         $this->get('/menu')->assertStatus(200)->assertSee('TrueBite Original');
         $this->get('/menu/' . $product->slug)->assertStatus(200)->assertSee('TrueBite Original');
         $this->get('/menu/non-existent-slug')->assertStatus(404);
@@ -94,6 +94,7 @@ class TrueBiteFeaturesTest extends TestCase
         $response->assertDontSee('Padel Spot 7');
         $response->assertDontSee('Wellness Studio');
         $response->assertSee('search=Padel&amp;page=2', false);
+        $response->assertSee('bg-gorilla text-white', false);
 
         // Eager loading: count + paginated locations + locationTypes (for modal) + single whereIn location_types = 4 queries total, not N+1.
         $this->assertLessThanOrEqual(5, count($queries));
@@ -140,7 +141,6 @@ class TrueBiteFeaturesTest extends TestCase
         // Invalid numeric inputs should not save
         $this->actingAs($admin)->post('/products', [
             'name' => 'Matcha Bite',
-            'slug' => 'matcha-bite',
             'price' => 'bukan-angka',
             'protein_grams' => -5,
             'calories' => 'abc',
@@ -149,12 +149,11 @@ class TrueBiteFeaturesTest extends TestCase
 
         $this->assertDatabaseCount('products', 0);
 
-        // Valid create with image upload
+        // Valid create with image upload (slug auto-generated from name)
         $sampleImageBytes = file_get_contents(public_path('images/products/crispy-brownies-original.jpg'));
         $firstImage = UploadedFile::fake()->createWithContent('first.jpg', $sampleImageBytes);
         $this->actingAs($admin)->post('/products', [
             'name' => 'Matcha Bite',
-            'slug' => 'matcha-bite',
             'price' => 45000,
             'protein_grams' => 10,
             'calories' => 250,
@@ -163,6 +162,20 @@ class TrueBiteFeaturesTest extends TestCase
         ])->assertRedirect('/menu');
 
         $product = Product::firstOrFail();
+        $this->assertSame('matcha-bite', $product->slug);
+
+        // Creating another product with the same name generates a unique slug (-2)
+        $this->actingAs($admin)->post('/products', [
+            'name' => 'Matcha Bite',
+            'price' => 46000,
+            'protein_grams' => 10,
+            'calories' => 250,
+            'description' => 'Second matcha brownie.',
+        ])->assertRedirect('/menu');
+
+        $duplicateProduct = Product::where('id', '!=', $product->id)->firstOrFail();
+        $this->assertSame('matcha-bite-2', $duplicateProduct->slug);
+        $duplicateProduct->delete();
         $this->assertNotNull($product->image_path);
         Storage::disk('public')->assertExists($product->image_path);
         $oldPath = $product->image_path;
