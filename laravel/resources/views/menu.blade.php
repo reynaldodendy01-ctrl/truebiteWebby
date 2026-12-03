@@ -37,14 +37,9 @@
                 <article class="bg-[#F8E2BE] border-2 border-caramel/30 rounded-3xl p-6 sm:p-7 flex flex-col justify-between hover:border-burnt/50 transition">
                     <div>
                         @if($product->image_path)
-                            @php
-                                $productImageSrc = str_starts_with($product->image_path, 'products/')
-                                    ? asset('storage/' . $product->image_path)
-                                    : asset($product->image_path);
-                            @endphp
                             <div class="w-full aspect-square rounded-2xl overflow-hidden mb-5 shadow-sm border border-caramel/25">
                                 <a href="{{ $product->shopee_url ?: '/menu/' . $product->slug }}" @if($product->shopee_url) target="_blank" rel="noopener noreferrer" @endif class="block w-full h-full">
-                                    <img src="{{ $productImageSrc }}" alt="{{ $product->name }}" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" draggable="false">
+                                    <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" draggable="false">
                                 </a>
                             </div>
                         @else

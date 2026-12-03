@@ -66,16 +66,20 @@
             @foreach($products as $product)
                 <article class="bg-[#F8E2BE] border-2 border-caramel/30 rounded-3xl p-6 flex flex-col justify-between hover:border-burnt/50 transition">
                     <div>
-                        <div class="w-full aspect-square rounded-2xl overflow-hidden mb-5 shadow-sm border border-caramel/25">
-                            <a href="{{ $product->shopee_url }}" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
-                                @php
-                                    $productImageSrc = $product->image_path && str_starts_with($product->image_path, 'products/')
-                                        ? asset('storage/' . $product->image_path)
-                                        : asset($product->image_path);
-                                @endphp
-                                <img src="{{ $productImageSrc }}" alt="{{ $product->name }}" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" draggable="false">
+                        @if($product->image_path)
+                            <div class="w-full aspect-square rounded-2xl overflow-hidden mb-5 shadow-sm border border-caramel/25">
+                                <a href="{{ $product->shopee_url ?: '/menu/' . $product->slug }}" @if($product->shopee_url) target="_blank" rel="noopener noreferrer" @endif class="block w-full h-full">
+                                    <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" draggable="false">
+                                </a>
+                            </div>
+                        @else
+                            <a href="{{ $product->shopee_url ?: '/menu/' . $product->slug }}" @if($product->shopee_url) target="_blank" rel="noopener noreferrer" @endif>
+                                <div class="w-full aspect-square rounded-2xl bg-cocoa flex flex-col items-center justify-center text-center p-5 mb-5 border border-caramel/30 hover:opacity-90 transition">
+                                    <span class="font-heading text-xl text-cream tracking-tight">{{ $product->name }}</span>
+                                    <span class="text-xs font-bold text-amber mt-1 tracking-wider uppercase">Crispy Brownies</span>
+                                </div>
                             </a>
-                        </div>
+                        @endif
 
                         <h3 class="font-heading text-xl text-cocoa tracking-tight mb-2">
                             {{ $product->name }}

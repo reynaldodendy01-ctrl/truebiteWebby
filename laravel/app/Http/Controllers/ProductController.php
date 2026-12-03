@@ -43,7 +43,7 @@ class ProductController extends Controller
         if ($request->hasFile('image')) {
             $old = $product->image_path;
             $data['image_path'] = $request->file('image')->store('products', 'public');
-            if ($old && str_starts_with($old, 'products/')) {
+            if ($old) {
                 Storage::disk('public')->delete($old);
             }
         }
@@ -56,7 +56,7 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
-        if ($product->image_path && str_starts_with($product->image_path, 'products/')) {
+        if ($product->image_path) {
             Storage::disk('public')->delete($product->image_path);
         }
 
