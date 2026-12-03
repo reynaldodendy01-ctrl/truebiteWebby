@@ -132,30 +132,25 @@ form[action="/location"] input:-webkit-autofill:focus {
     box-shadow: 0 0 0 1000px #F8E2BE inset !important;
 }
 
-/* Custom TrueBite scrollbar (page & modal) - avoid scrollbar-width/color so Chrome keeps ::-webkit-scrollbar */
-::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+/* Hide page scrollbar visually while keeping normal scrolling */
+html,
+body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
-::-webkit-scrollbar-track {
-    background: #FBE8C8;
-}
-
-::-webkit-scrollbar-thumb {
-    background-color: #7A3B1F;
-    border-radius: 9999px;
-    border: 2px solid #FBE8C8;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background-color: #DE5A17;
-}
-
-::-webkit-scrollbar-button {
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
     display: none;
     width: 0;
     height: 0;
+}
+
+/* Custom TrueBite scrollbar only for scrollable modal forms */
+.modal-scroll::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+    height: 8px;
 }
 
 .modal-scroll::-webkit-scrollbar-track {
@@ -163,5 +158,17 @@ form[action="/location"] input:-webkit-autofill:focus {
 }
 
 .modal-scroll::-webkit-scrollbar-thumb {
-    border-color: #F8E2BE;
+    background-color: #7A3B1F;
+    border-radius: 9999px;
+    border: 2px solid #F8E2BE;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #DE5A17;
+}
+
+.modal-scroll::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
 }
