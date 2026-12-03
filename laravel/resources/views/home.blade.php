@@ -68,7 +68,12 @@
                     <div>
                         <div class="w-full aspect-square rounded-2xl overflow-hidden mb-5 shadow-sm border border-caramel/25">
                             <a href="{{ $product->shopee_url }}" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
-                                <img src="{{ asset($product->image_path) }}" alt="{{ $product->name }}" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" draggable="false">
+                                @php
+                                    $productImageSrc = $product->image_path && str_starts_with($product->image_path, 'products/')
+                                        ? asset('storage/' . $product->image_path)
+                                        : asset($product->image_path);
+                                @endphp
+                                <img src="{{ $productImageSrc }}" alt="{{ $product->name }}" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" draggable="false">
                             </a>
                         </div>
 
@@ -128,7 +133,7 @@
                         <div>
                             <div class="mb-3">
                                 <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber/20 text-amber">
-                                    {{ $location->type }}
+                                    {{ $location->locationType->name ?? '-' }}
                                 </span>
                             </div>
 

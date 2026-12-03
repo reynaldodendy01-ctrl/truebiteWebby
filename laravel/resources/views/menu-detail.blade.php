@@ -18,9 +18,14 @@
                 <div class="lg:col-span-6 space-y-6">
                     <div class="bg-caramel/25 border-2 border-caramel/40 rounded-3xl lg:rounded-4xl p-6 sm:p-8">
                         @if($product->image_path)
+                            @php
+                                $productImageSrc = str_starts_with($product->image_path, 'products/')
+                                    ? asset('storage/' . $product->image_path)
+                                    : asset($product->image_path);
+                            @endphp
                             <div class="w-full aspect-square max-h-[480px] rounded-2xl overflow-hidden mb-6 shadow-sm border border-caramel/30">
                                 <a href="{{ $product->shopee_url }}" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
-                                    <img src="{{ asset($product->image_path) }}" alt="{{ $product->name }}" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" draggable="false">
+                                    <img src="{{ $productImageSrc }}" alt="{{ $product->name }}" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" draggable="false">
                                 </a>
                             </div>
                         @else
