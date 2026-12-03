@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Location;
+use App\Models\LocationType;
 use Illuminate\Database\Seeder;
 
 class LocationSeeder extends Seeder
@@ -139,7 +140,18 @@ class LocationSeeder extends Seeder
         ];
 
         foreach ($locations as $location) {
-            Location::updateOrCreate(['name' => $location['name']], $location);
+            $locationType = LocationType::firstOrCreate([
+                'name' => $location['type'],
+            ]);
+
+            Location::updateOrCreate(
+                ['name' => $location['name']],
+                [
+                    'location_type_id' => $locationType->id,
+                    'address' => $location['address'],
+                    'google_maps_link' => $location['google_maps_link'],
+                ]
+            );
         }
     }
 }

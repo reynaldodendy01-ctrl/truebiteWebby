@@ -11,8 +11,13 @@ class Location extends Model
 
     protected $fillable = [
         'name',
-        'type',
+        'location_type_id',
         'address',
         'google_maps_link',
     ];
+
+    public function locationType()
+    {
+        return $this->belongsTo(LocationType::class);
+    }
 }

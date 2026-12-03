@@ -20,7 +20,7 @@
                         @if($product->image_path)
                             <div class="w-full aspect-square max-h-[480px] rounded-2xl overflow-hidden mb-6 shadow-sm border border-caramel/30">
                                 <a href="{{ $product->shopee_url }}" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
-                                    <img src="{{ asset($product->image_path) }}" alt="{{ $product->name }}" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" draggable="false">
+                                    <img src="{{ asset('storage/' . $product->image_path) }}" alt="{{ $product->name }}" class="w-full h-full object-cover object-center hover:scale-105 transition-transform duration-300" draggable="false">
                                 </a>
                             </div>
                         @else

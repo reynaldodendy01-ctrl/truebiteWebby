@@ -54,3 +54,118 @@ h1, h2, h3, h4, .font-heading {
         border-radius: 2rem;
     }
 }
+
+input::placeholder,
+textarea::placeholder {
+    color: #6B442A !important;
+    opacity: 0.78 !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none !important;
+    border-color: #DE5A17 !important;
+}
+
+input[type="file"]::file-selector-button,
+input[type="file"]::-webkit-file-upload-button {
+    background-color: #4C1D10;
+    color: #FBE8C8;
+    border: none;
+    border-radius: 9999px;
+    padding: 0.4rem 0.9rem;
+    margin-right: 0.75rem;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+input[type="file"]::file-selector-button:hover,
+input[type="file"]::-webkit-file-upload-button:hover {
+    background-color: #DE5A17;
+    color: #FFFFFF;
+}
+
+input:autofill,
+input:autofill:hover,
+input:autofill:focus,
+input:autofill:active,
+textarea:autofill,
+textarea:autofill:hover,
+textarea:autofill:focus,
+textarea:autofill:active,
+select:autofill,
+select:autofill:hover,
+select:autofill:focus,
+select:autofill:active,
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
+    -webkit-text-fill-color: #4C1D10 !important;
+    -webkit-box-shadow: 0 0 0 1000px #FBE8C8 inset !important;
+    box-shadow: 0 0 0 1000px #FBE8C8 inset !important;
+    background-clip: padding-box;
+    transition: background-color 99999s ease-in-out 0s, color 99999s ease-in-out 0s;
+    caret-color: #4C1D10 !important;
+}
+
+form[action="/location"] input:autofill,
+form[action="/location"] input:autofill:hover,
+form[action="/location"] input:autofill:focus,
+form[action="/location"] input:-webkit-autofill,
+form[action="/location"] input:-webkit-autofill:hover,
+form[action="/location"] input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #F8E2BE inset !important;
+    box-shadow: 0 0 0 1000px #F8E2BE inset !important;
+}
+
+html,
+body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.modal-scroll::-webkit-scrollbar {
+    display: block;
+    width: 8px;
+    height: 8px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+    background: #F8E2BE;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+    background-color: #7A3B1F;
+    border-radius: 9999px;
+    border: 2px solid #F8E2BE;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb:hover {
+    background-color: #DE5A17;
+}
+
+.modal-scroll::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}

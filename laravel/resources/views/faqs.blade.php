@@ -4,6 +4,14 @@
 
 @section('content')
 
+    @php
+        $isAdmin = auth()->check() && auth()->user()->role === 'admin';
+    @endphp
+
+    @if($isAdmin && $errors->any() && in_array(old('_modal'), ['create-faq', 'edit-faq']))
+        <div class="hidden" data-auto-open-modal="modal-{{ old('_modal') }}" data-auto-action="{{ old('_action') }}"></div>
+    @endif
+
     <section class="py-12 sm:py-16 lg:py-20 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto">
             <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-caramel/25 text-cocoa text-xs font-bold tracking-wide mb-4">
@@ -15,17 +23,53 @@
             <p class="text-cocoa/85 text-base sm:text-lg mt-4 leading-relaxed font-normal">
                 We've got you covered. From what's inside every bite to where you can find us, here are a few things you might want to know.
             </p>
+
+            @if($isAdmin)
+                <div class="mt-6">
+                    <button type="button" data-open-modal="modal-create-faq" class="btn-pill-primary px-6 py-3 text-sm font-bold">
+                        + Add FAQ
+                    </button>
+                </div>
+            @endif
         </div>
 
         <div class="mt-12 space-y-5">
             @forelse($faqs as $faq)
                 <article class="bg-[#F8E2BE] border-2 border-caramel/30 rounded-2xl sm:rounded-3xl p-6 sm:p-8 hover:border-burnt/50 transition">
-                    <h2 class="font-heading text-xl sm:text-2xl text-cocoa tracking-tight mb-3 flex items-start gap-3">
-                        <span class="text-gorilla font-extrabold text-2xl leading-none select-none">Q.</span>
-                        <span>{{ $faq->question }}</span>
-                    </h2>
-                    <div class="pl-0 sm:pl-8 text-cocoa/85 text-base leading-relaxed font-normal">
-                        <p>{{ $faq->answer }}</p>
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                        <div class="flex-1">
+                            <h2 class="font-heading text-xl sm:text-2xl text-cocoa tracking-tight mb-3 flex items-start gap-3">
+                                <span class="text-gorilla font-extrabold text-2xl leading-none select-none">Q.</span>
+                                <span>{{ $faq->question }}</span>
+                            </h2>
+                            <div class="pl-0 sm:pl-8 text-cocoa/85 text-base leading-relaxed font-normal">
+                                <p>{{ $faq->answer }}</p>
+                            </div>
+                        </div>
+
+                        @if($isAdmin)
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button
+                                    type="button"
+                                    data-edit-trigger="modal-edit-faq"
+                                    data-action="/faqs/{{ $faq->id }}"
+                                    data-field-question="{{ $faq->question }}"
+                                    data-field-answer="{{ $faq->answer }}"
+                                    class="btn-pill-secondary px-4 py-2 text-xs border border-caramel/40"
+                                >
+                                    Edit
+                                </button>
+                                <button
+                                    type="button"
+                                    data-delete-trigger="modal-delete-faq"
+                                    data-action="/faqs/{{ $faq->id }}"
+                                    data-label="{{ $faq->question }}"
+                                    class="rounded-full bg-red text-white font-semibold px-4 py-2 text-xs hover:opacity-90 transition"
+                                >
+                                    Delete
+                                </button>
+                            </div>
+                        @endif
                     </div>
                 </article>
             @empty
@@ -57,5 +101,86 @@
             </div>
         </div>
     </section>
+
+    @if($isAdmin)
+        <div id="modal-create-faq" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+            <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 my-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="font-heading text-2xl text-cocoa">Add FAQ</h2>
+                    <button type="button" data-close-modal class="text-cocoa/70 hover:text-cocoa text-xl font-bold px-2">&times;</button>
+                </div>
+
+                <form action="/faqs" method="POST" class="space-y-4">
+                    @csrf
+                    <input type="hidden" name="_modal" value="create-faq">
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-cocoa mb-1">Question *</label>
+                        <input type="text" name="question" value="{{ old('_modal') === 'create-faq' ? old('question') : '' }}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-caramel/30 text-sm text-cocoa">
+                        @if(old('_modal') === 'create-faq') @error('question') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-cocoa mb-1">Answer *</label>
+                        <textarea name="answer" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-caramel/30 text-sm text-cocoa">{{ old('_modal') === 'create-faq' ? old('answer') : '' }}</textarea>
+                        @if(old('_modal') === 'create-faq') @error('answer') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
+                    </div>
+
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button type="button" data-close-modal class="btn-pill-secondary px-5 py-2.5 text-sm border border-caramel/30">Cancel</button>
+                        <button type="submit" class="btn-pill-primary px-6 py-2.5 text-sm">Save FAQ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal-edit-faq" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4 overflow-y-auto">
+            <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-lg w-full p-6 sm:p-8 my-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="font-heading text-2xl text-cocoa">Edit FAQ</h2>
+                    <button type="button" data-close-modal class="text-cocoa/70 hover:text-cocoa text-xl font-bold px-2">&times;</button>
+                </div>
+
+                <form action="" method="POST" class="space-y-4">
+                    @csrf
+                    @method('PUT')
+                    <input type="hidden" name="_modal" value="edit-faq">
+                    <input type="hidden" name="_action" value="{{ old('_modal') === 'edit-faq' ? old('_action') : '' }}">
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-cocoa mb-1">Question *</label>
+                        <input type="text" name="question" value="{{ old('_modal') === 'edit-faq' ? old('question') : '' }}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-caramel/30 text-sm text-cocoa">
+                        @if(old('_modal') === 'edit-faq') @error('question') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-cocoa mb-1">Answer *</label>
+                        <textarea name="answer" rows="4" class="w-full px-3.5 py-2.5 rounded-xl bg-cream border border-caramel/30 text-sm text-cocoa">{{ old('_modal') === 'edit-faq' ? old('answer') : '' }}</textarea>
+                        @if(old('_modal') === 'edit-faq') @error('answer') <p class="text-red text-xs font-bold mt-1">{{ $message }}</p> @enderror @endif
+                    </div>
+
+                    <div class="flex justify-end gap-3 pt-2">
+                        <button type="button" data-close-modal class="btn-pill-secondary px-5 py-2.5 text-sm border border-caramel/30">Cancel</button>
+                        <button type="submit" class="btn-pill-primary px-6 py-2.5 text-sm">Update FAQ</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div id="modal-delete-faq" class="modal-backdrop hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+            <div class="bg-[#F8E2BE] border-2 border-caramel/40 rounded-3xl max-w-md w-full p-6 sm:p-8">
+                <h2 class="font-heading text-2xl text-cocoa mb-2">Delete FAQ</h2>
+                <p class="text-cocoa/80 text-sm mb-6">
+                    Yakin ingin menghapus FAQ <strong data-delete-label>ini</strong>?
+                </p>
+                <form action="" method="POST" class="flex justify-end gap-3">
+                    @csrf
+                    @method('DELETE')
+                    <button type="button" data-close-modal class="btn-pill-secondary px-5 py-2.5 text-sm border border-caramel/30">Cancel</button>
+                    <button type="submit" class="rounded-full bg-red text-white font-semibold px-6 py-2.5 text-sm hover:opacity-90 transition">Delete</button>
+                </form>
+            </div>
+        </div>
+    @endif
 
 @endsection

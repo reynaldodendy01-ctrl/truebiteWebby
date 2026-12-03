@@ -11,7 +11,7 @@ class HomeController extends Controller
     public function index()
     {
         $products = Product::all();
-        $locations = Location::take(6)->get();
+        $locations = Location::with('locationType')->take(6)->get();
         $faqs = FAQ::take(3)->get();
 
         return view('home', compact('products', 'locations', 'faqs'));
